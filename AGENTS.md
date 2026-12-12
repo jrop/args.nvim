@@ -49,8 +49,8 @@ mise exec -- nvim --clean -l lua/args/vendor/test.lua --filter 'alias'
 - **`spec/args_spec.lua`** - black-box tests. Each case passes a spec and a
   literal argument vector and compares the result or catches the error.
 - **`lua/args/vendor/test.lua`** - test.nvim (spec API, assertions, runner,
-  and coverage), vendored by `nvim-bundle` from `nvim-bundle.json`. The file is
-  generated and stylua-ignored, so change the pin and run `nvim-bundle install`
+  and coverage), vendored by `nvl` (nvelope) from `nvelope.json`. The file is
+  generated and stylua-ignored, so change the pin and run `nvl install`
   rather than editing it. Specs import the spec API from it, i.e., `describe`,
   `it`, and `assert` are locals, not busted globals. Its `assert.deep_equal`
   takes `(got, want)`.

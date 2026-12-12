@@ -103,21 +103,21 @@ a test helper can require it.
 ## Install
 
 Vendor args.nvim into your plugin with
-[nvim-bundle](https://github.com/jrop/nvim-bundle#install):
+[nvelope](https://github.com/jrop/nvelope.nvim#install):
 
 ```sh
-nvim-bundle install jrop/args.nvim args
+nvl install jrop/args.nvim args
 ```
 
 This writes `lua/<your-plugin>/vendor/args.lua` and records the release it used
-in `nvim-bundle.json`, so your code loads the parser with:
+in `nvelope.json`, so your code loads the parser with:
 
 ```lua
 local cli = require '<your-plugin>.vendor.args'
 ```
 
 Append `@<tag>` to the repository to pin another release, and run
-`nvim-bundle update args` to move to the newest one.
+`nvl update args` to move to the newest one.
 
 ### From a GitHub release
 
@@ -197,8 +197,8 @@ mise run ci           # fmt:check, lint, test
 ```
 
 The test runner is [test.nvim](https://github.com/jrop/test.nvim), vendored at
-`lua/args/vendor/test.lua` by `nvim-bundle`. To move it to a newer release, run
-`mise exec -- nvim-bundle update` rather than editing the generated file.
+`lua/args/vendor/test.lua` by `nvl`. To move it to a newer release, run
+`mise exec -- nvl update` rather than editing the generated file.
 
 ## License
 
