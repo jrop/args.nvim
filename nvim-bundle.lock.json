@@ -1,25 +1,49 @@
 {
   "dependencies": {
     "test": {
-      "built_with": "0.5.3",
+      "built_with": "0.5.4",
       "commit": "7a65c65efc7d3cbb71f284356c08ab843359a631",
       "dependencies": {
         "args": {
           "commit": "523ee68e60529e981c1db2117c0a33ca6428d636",
           "ref": "v0.1.1",
-          "source": "https://github.com/jrop/args.nvim"
+          "source": "https://github.com/jrop/args.nvim",
+          "storage": "fs"
         },
         "guard": {
           "commit": "765b719c33cc8af5901040b1c34a2c278b2675bb",
           "ref": "v0.2.1",
-          "source": "https://github.com/jrop/guard.nvim"
+          "source": "https://github.com/jrop/guard.nvim",
+          "storage": "fs"
+        },
+        "guard/args": {
+          "commit": "d3f79feff8cd7c1934c1bd9307fd0832e4d7ae21",
+          "ref": "v0.1.0",
+          "source": "https://github.com/jrop/args.nvim",
+          "storage": "fs"
         }
       },
       "entry": "test",
+      "files": {
+        "lua/args/vendor/github+com/jrop/args+nvim@523ee68e6052/args.lua": "db76e1d0d7c9d1634b82566f4000f881ef8709ad3efcb87b88aaafc53c1a733f",
+        "lua/args/vendor/github+com/jrop/args+nvim@d3f79feff8cd/args.lua": "c6ed8ce6decd438c2dd7a5e3df5cd9c77dcf0b841edcbd12daa20277e6fcea08",
+        "lua/args/vendor/github+com/jrop/guard+nvim@765b719c33cc/guard.lua": "b688b323b254ee1d0b6ce244cbce00219c10acf527efad4b8496272affae372e",
+        "lua/args/vendor/github+com/jrop/test+nvim@7a65c65efc7d/test/assert.lua": "5ba3185631508e582e71180beb0a6aee2519d3118569674b78822c662d7734de",
+        "lua/args/vendor/github+com/jrop/test+nvim@7a65c65efc7d/test/cli.lua": "20fe884e0042450868703d5584678bf80edf3c47a6aecd0c1cf55eb118091506",
+        "lua/args/vendor/github+com/jrop/test+nvim@7a65c65efc7d/test/color.lua": "5161e175d0fa6183756d910ace3811a4daa6f32bfdb78237d720e4813fa5dd0d",
+        "lua/args/vendor/github+com/jrop/test+nvim@7a65c65efc7d/test/coverage.lua": "52acd8f0269a6e88e0e5e7c511c0254ea189937e4967ad6cc7151636b485e30f",
+        "lua/args/vendor/github+com/jrop/test+nvim@7a65c65efc7d/test/dto.lua": "e8de943e06ff0b93235e72065c9eb73cb51f0fecbb826c6884b8af6a7dfffadd",
+        "lua/args/vendor/github+com/jrop/test+nvim@7a65c65efc7d/test/executor.lua": "a74cd8fc9a7c1124c1371488c3660dba2f1f38ba92c1de8282a37ac18211442c",
+        "lua/args/vendor/github+com/jrop/test+nvim@7a65c65efc7d/test/init.lua": "28258a20a2f961043543702dbea7cff694327995f579dfb90e71cb804b95b1cc",
+        "lua/args/vendor/github+com/jrop/test+nvim@7a65c65efc7d/test/nvim.lua": "d7b8591b3d2bac631f482df79280358e0bb0435b1001a115994bd71b3e40aa7d",
+        "lua/args/vendor/github+com/jrop/test+nvim@7a65c65efc7d/test/report.lua": "e782d65a7917c1fb23ea7226ec05f08a0b92fcfca5d90c9d94413921695989e3",
+        "lua/args/vendor/github+com/jrop/test+nvim@7a65c65efc7d/test/suite.lua": "36f5dbebabd2f68a530ede3c1e680b8977e4b33a7eaec2cb62954a391334a66e",
+        "lua/args/vendor/test.lua": "1e04b9b3f49380257128876ca71a44a82288e782c4d76199eae579a5d6705438"
+      },
       "kind": "tag",
       "ref": "v0.4.3",
-      "sha256": "a0c3f715d7a20a108f43fc07d4e42cb4dd9826ad72dabeb415c4eb74782965a3",
-      "source": "https://github.com/jrop/test.nvim"
+      "source": "https://github.com/jrop/test.nvim",
+      "storage": "fs"
     }
   },
   "lock_version": 1
