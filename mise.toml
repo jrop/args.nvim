@@ -13,7 +13,7 @@ emmylua_ls = "github:EmmyLuaLs/emmylua-analyzer-rust"
 stylua = "2.6.0"
 # `mise run release` publishes through the gh CLI.
 gh = "2.105.0"
-"github:jrop/nvelope.nvim" = "0.6.6"
+"github:jrop/nvelope.nvim" = "0.6.10"
 
 [tools.emmylua_check]
 version = "0.25.1"

@@ -4,7 +4,9 @@ local M = {}
 --- @diagnostic disable: need-check-nil
 --- @diagnostic disable: param-type-mismatch
 
-local types = { boolean = true, string = true, number = true }
+local types = require 'args.vendor.nvl.types'
+
+local option_types = { boolean = true, string = true, number = true }
 
 --- @param message string
 --- @return never
@@ -31,7 +33,7 @@ local function handler(name, definition)
     if #definition ~= 1 then fail(('array type for %s must have one element'):format(name)) end
     definition, multiple = definition[1], true
   end
-  if not types[definition] then
+  if not option_types[definition] then
     fail(('invalid type for %s: %s'):format(name, tostring(definition)))
   end
   return { name = name, type = definition, flag = definition == 'boolean', multiple = multiple }
@@ -229,15 +231,14 @@ end
 --- an array wrapping one of those for repeated values, or another spelling for
 --- an alias. A key that does not begin with `-` is a command with its own spec.
 --- Positionals are returned in `_`, and each command nests its result.
+--- @alias args.Argv string[]
+
 --- @param spec table
---- @param argv string[]
+--- @param argv args.Argv
 --- @return table
 function M.parse(spec, argv)
   if type(spec) ~= 'table' then fail 'spec must be a table' end
-  if type(argv) ~= 'table' then fail 'argv must be a list of strings' end
-  for i, word in ipairs(argv) do
-    if type(word) ~= 'string' then fail(('argument %d must be a string'):format(i)) end
-  end
+  types.check(argv, 'args.Argv', 'args.parse argv')
 
   return parse_level(build(spec), argv, 1)
 end
