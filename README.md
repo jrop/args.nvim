@@ -119,24 +119,6 @@ local cli = require '<your-plugin>.vendor.args'
 Append `@<tag>` to the repository to pin another release, and run
 `nvl update args` to move to the newest one.
 
-### From a GitHub release
-
-To install the module globally instead, download `args.lua` and its checksum
-from a release, verify it, and install it where Neovim can require it:
-
-```sh
-version=v0.1.0
-base="https://github.com/jrop/args.nvim/releases/download/$version"
-curl -fsSLo args.lua "$base/args.lua"
-curl -fsSLo args.lua.sha256 "$base/args.lua.sha256"
-sha256sum -c args.lua.sha256   # or: shasum -a 256 -c args.lua.sha256
-mkdir -p ~/.local/share/nvim/site/lua
-install -m 644 args.lua ~/.local/share/nvim/site/lua/args.lua
-```
-
-The file is the same module as `lua/args.lua`, so `require 'args'` loads it
-from the runtime path.
-
 ### From a checkout
 
 Clone the repository into a Neovim package directory:
@@ -184,16 +166,17 @@ declare them in the command's spec to use them after the command name.
 
 ## Development
 
-All tasks use `mise`:
+The scripts are in `nvelope.json`, and [mise](https://mise.jdx.dev) installs the
+tools they use, `nvl` included:
 
 ```sh
-mise run fmt          # format with stylua
-mise run fmt:check    # check formatting
-mise run lint         # type-check with emmylua_check
-mise run test         # run the specs under Neovim 0.12.6
-mise run test:coverage
-mise run test:version nightly   # run the specs under another Neovim
-mise run ci           # fmt:check, lint, test
+nvl run fmt          # format with nvl fmt
+nvl run fmt:check    # check formatting
+nvl run lint         # type-check with emmylua_check
+nvl run test         # run the specs under Neovim 0.12.6
+nvl run test:coverage
+nvl run --neovim nightly test   # run the specs under another Neovim
+nvl run ci           # fmt:check, lint, test
 ```
 
 The test runner is [test.nvim](https://github.com/jrop/test.nvim), vendored at

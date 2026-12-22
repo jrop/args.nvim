@@ -4,8 +4,6 @@ local M = {}
 --- @diagnostic disable: need-check-nil
 --- @diagnostic disable: param-type-mismatch
 
-local types = require 'args.vendor.nvl.types'
-
 local option_types = { boolean = true, string = true, number = true }
 
 --- @param message string
@@ -231,14 +229,17 @@ end
 --- an array wrapping one of those for repeated values, or another spelling for
 --- an alias. A key that does not begin with `-` is a command with its own spec.
 --- Positionals are returned in `_`, and each command nests its result.
---- @alias args.Argv string[]
-
 --- @param spec table
---- @param argv args.Argv
+--- @param argv string[]
 --- @return table
 function M.parse(spec, argv)
   if type(spec) ~= 'table' then fail 'spec must be a table' end
-  types.check(argv, 'args.Argv', 'args.parse argv')
+  if type(argv) ~= 'table' then fail 'argv must be a table' end
+  for i, word in ipairs(argv) do
+    if type(word) ~= 'string' then
+      fail(('argv[%d] must be a string, not %s'):format(i, tostring(word)))
+    end
+  end
 
   return parse_level(build(spec), argv, 1)
 end

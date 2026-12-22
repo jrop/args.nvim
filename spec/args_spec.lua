@@ -307,11 +307,11 @@ describe('args', function()
 
   it('rejects a non-table argv', function()
     local err = parse_error({}, 'not a table')
-    assert.contains(err, 'args.parse argv: expected args.Argv (string[]), got "not a table"')
+    assert.contains(err, 'argv must be a table')
   end)
 
   it('rejects a non-string argument', function()
     local err = parse_error({}, { 1 })
-    assert.contains(err, 'args.parse argv: [1]: expected string, got 1')
+    assert.contains(err, 'argv[1] must be a string, not 1')
   end)
 end)

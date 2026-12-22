@@ -19,19 +19,18 @@ code.
 
 ## Commands
 
-All tasks use `mise`:
+The scripts are in `nvelope.json`, and [mise](https://mise.jdx.dev) installs the
+tools they use, `nvl` included:
 
-- `mise run fmt` - format with stylua
-- `mise run fmt:check` - check formatting
-- `mise run lint` - type-check with `emmylua_check` (warnings are errors)
-- `mise run test` - run the specs under Neovim 0.12.6
-- `mise run test:version [--coverage] <version>` - run the specs under one
-  Neovim version, which mise installs first (`nightly` is refreshed when its tag
-  moves)
-- `mise run test:coverage` - run the 0.12.6 specs with line coverage of
+- `nvl run fmt` - format with `nvl fmt`
+- `nvl run fmt:check` - check formatting
+- `nvl run lint` - type-check with `emmylua_check` (warnings are errors)
+- `nvl run test` - run the specs under Neovim 0.12.6
+- `nvl run --neovim <version> test` - run the specs under one
+  Neovim version, which `nvl` installs first
+- `nvl run test:coverage` - run the 0.12.6 specs with line coverage of
   `lua/args.lua`
-- `mise run ci` - `fmt:check` then `lint` then `test`
-- `mise run release` - publish the current `v*` tag to GitHub (maintainers only)
+- `nvl run ci` - `fmt:check` then `lint` then `test`
 
 The specs run on test.nvim's own runner, so the suite needs no Lua, luarocks,
 or busted install. Run one spec file, or narrow by case name, by invoking the
@@ -50,7 +49,7 @@ mise exec -- nvim --clean -l lua/args/vendor/test.lua --filter 'alias'
   literal argument vector and compares the result or catches the error.
 - **`lua/args/vendor/test.lua`** - test.nvim (spec API, assertions, runner,
   and coverage), vendored by `nvl` (nvelope) from `nvelope.json`. The file is
-  generated and stylua-ignored, so change the pin and run `nvl install`
+  generated and `nvl fmt` skips it, so change the pin and run `nvl install`
   rather than editing it. Specs import the spec API from it, i.e., `describe`,
   `it`, and `assert` are locals, not busted globals. Its `assert.deep_equal`
   takes `(got, want)`.
@@ -86,7 +85,7 @@ code in sync.
 ## Conventions
 
 - LuaJIT; do **not** use goto.
-- Stylua: single quotes, no call parentheses for simple statements, 2-space
+- `nvl fmt`: single quotes, no call parentheses for simple statements, 2-space
   indent, 100-column width, sorted requires.
 - The source disables `need-check-nil` and `param-type-mismatch` because the
   spec is validated before parsing and the lookups cannot miss.
@@ -98,9 +97,8 @@ code in sync.
 - Keep the canonical-key rule: aliases write to the declared spelling.
 - Do not add features the caller can write in ordinary code (defaults,
   requiredness, help).
-- The release task publishes `lua/args.lua` as the single-file `args.lua` asset
-  plus an `args.lua.sha256` checksum. It refuses an untagged `HEAD`, a dirty
-  tree, or a tag missing from the remote.
+- A release is a pushed `v*` tag. `nvl install` builds from it, so there are no
+  release files.
 
 ## Test environment
 

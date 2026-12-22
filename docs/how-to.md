@@ -256,20 +256,12 @@ end)
 
 ## Publish a release
 
-Publishing requires a clean working tree, a `v*` tag at `HEAD` that has already
-been pushed, and an authenticated `gh` CLI. Create the tag and run the release
-task:
+A release is a pushed `v*` tag, because `nvl install` builds a library from its
+tag. Run `nvl run ci` first, then push the tag:
 
 ```sh
 git tag v0.1.0
 git push origin v0.1.0
-mise run release
 ```
 
-The task runs `mise run ci`, copies `lua/args.lua` to the `args.lua` asset, and
-writes `args.lua.sha256`. It loads the copied asset in a clean Neovim before
-uploading, then creates the GitHub release with generated notes.
-
-The task refuses to publish when `HEAD` is not at a `v*` tag, the working tree
-is dirty, or the remote tag does not exist. This publishes a public release, so
-only a maintainer should run it.
+A tag that others install from is public, so only a maintainer should push one.
