@@ -172,7 +172,7 @@ tools they use, `nvl` included:
 ```sh
 nvl run fmt          # format with nvl fmt
 nvl run fmt:check    # check formatting
-nvl run lint         # type-check with emmylua_check
+nvl run lint         # type-check with nvl check
 nvl run test         # run the specs under Neovim 0.12.6
 nvl run test:coverage
 nvl run --neovim nightly test   # run the specs under another Neovim

@@ -1,7 +1,3 @@
---- @diagnostic disable: duplicate-set-field
---- @diagnostic disable: missing-fields
---- @diagnostic disable: need-check-nil
---- @diagnostic disable: undefined-field
 --- @diagnostic disable: assign-type-mismatch
 --- @diagnostic disable: param-type-mismatch
 
@@ -10,8 +6,8 @@ local cli = require 'args'
 local describe, it = Test.describe, Test.it
 local assert = Test.assert
 
---- @param spec any
---- @param argv any
+--- @param spec table
+--- @param argv string[]
 --- @return string
 local function parse_error(spec, argv)
   return tostring(assert.raises(function() cli.parse(spec, argv) end))

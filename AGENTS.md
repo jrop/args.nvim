@@ -24,7 +24,7 @@ tools they use, `nvl` included:
 
 - `nvl run fmt` - format with `nvl fmt`
 - `nvl run fmt:check` - check formatting
-- `nvl run lint` - type-check with `emmylua_check` (warnings are errors)
+- `nvl run lint` - type-check with `nvl check`
 - `nvl run test` - run the specs under Neovim 0.12.6
 - `nvl run --neovim <version> test` - run the specs under one
   Neovim version, which `nvl` installs first

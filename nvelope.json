@@ -3,7 +3,7 @@
   "dev_dependencies": {
     "test": {
       "entry": "test",
-      "ref": "v0.4.6",
+      "ref": "v0.4.11",
       "repo": "jrop/test.nvim"
     }
   },
@@ -12,7 +12,7 @@
     "ci": "nvl run fmt:check && nvl run lint && nvl run test",
     "fmt": "nvl fmt",
     "fmt:check": "nvl fmt --check",
-    "lint": "emmylua_check --warnings-as-errors .",
+    "lint": "nvl check --fail-on-warnings",
     "test": "nvim --clean -l lua/args/vendor/test.lua",
     "test:coverage": "nvl run test -- --coverage"
   }

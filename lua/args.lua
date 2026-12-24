@@ -1,8 +1,17 @@
 local M = {}
 
 -- The spec is validated before parsing, so the lookups below cannot miss.
---- @diagnostic disable: need-check-nil
---- @diagnostic disable: param-type-mismatch
+
+--- @class args.Handler
+--- @field name string
+--- @field type 'boolean'|'string'|'number'
+--- @field flag boolean
+--- @field multiple boolean
+
+--- @class args.Compiled
+--- @field aliases table<string, string>
+--- @field handlers table<string, args.Handler>
+--- @field commands table<string, args.Compiled>
 
 local option_types = { boolean = true, string = true, number = true }
 
@@ -24,7 +33,8 @@ local function resolve(aliases, name)
 end
 
 --- @param name string
---- @param definition any
+--- @param definition unknown
+--- @return args.Handler
 local function handler(name, definition)
   local multiple = false
   if type(definition) == 'table' then
@@ -34,15 +44,17 @@ local function handler(name, definition)
   if not option_types[definition] then
     fail(('invalid type for %s: %s'):format(name, tostring(definition)))
   end
-  return { name = name, type = definition, flag = definition == 'boolean', multiple = multiple }
+  local kind = definition --[[@as 'boolean'|'string'|'number']]
+  return { name = name, type = kind, flag = kind == 'boolean', multiple = multiple }
 end
 
 --- @param spec table
---- @return table
+--- @return args.Compiled
 local function build(spec)
+  --- @type args.Compiled
   local compiled = { aliases = {}, handlers = {}, commands = {} }
 
-  for name, definition in pairs(spec) do
+  for name, definition in pairs(spec --[[@as table<unknown, unknown>]]) do
     if type(name) ~= 'string' or name == '' then
       fail(('invalid spec key: %s'):format(tostring(name)))
     end
@@ -76,7 +88,7 @@ local function build(spec)
 end
 
 --- @param value string
---- @param handler table
+--- @param handler args.Handler
 --- @return boolean
 local function option_like(value, handler)
   if #value < 2 or value:sub(1, 1) ~= '-' then return false end
@@ -87,7 +99,7 @@ end
 --- words. Number options accept a numeric word such as `-5`.
 --- @param argv string[]
 --- @param index integer
---- @param handler table
+--- @param handler args.Handler
 --- @param spelling string
 --- @return string, integer
 local function take_value(argv, index, handler, spelling)
@@ -100,29 +112,30 @@ end
 
 --- Parse `argv` from `start` with one compiled spec level, returning that
 --- level's result. A command word selects a child spec and nests its result.
---- @param compiled table
+--- @param compiled args.Compiled
 --- @param argv string[]
 --- @param start integer
 --- @return table
 local function parse_level(compiled, argv, start)
   local aliases, handlers = compiled.aliases, compiled.handlers
-  local result = { _ = {} }
-  local positionals = result._
+  local positionals = {} --- @type string[]
+  local result = { _ = positionals } --- @type table<string, unknown>
   local index = start
 
   -- A bare number option counts its occurrences, so `nil` means "increment".
-  local function apply(key, value)
-    local handler = handlers[key]
+  --- @param handler args.Handler
+  --- @param value? string|number|boolean
+  local function apply(handler, value)
     if handler.type == 'number' then
       if value == nil then
-        value = (result[handler.name] or 0) + 1
+        value = (result[handler.name] --[[@as number?]] or 0) + 1
       else
         value = tonumber(value)
         if value == nil then fail(('expected a number for %s'):format(handler.name)) end
       end
     end
     if handler.multiple then
-      local list = result[handler.name]
+      local list = result[handler.name] --[[@as unknown[]?]]
       if list == nil then
         list = {}
         result[handler.name] = list
@@ -135,26 +148,27 @@ local function parse_level(compiled, argv, start)
 
   -- Resolve a spelling to its canonical handler before reading a value, so an
   -- alias needs no storage or type rules of its own.
+  --- @param spelling string
+  --- @return args.Handler
   local function lookup(spelling)
-    local key = resolve(aliases, spelling)
-    local handler = handlers[key]
+    local handler = handlers[resolve(aliases, spelling)]
     if not handler then fail(('unknown or unexpected option: %s'):format(spelling)) end
-    return key, handler
+    return handler
   end
 
   local function long_option(word)
     local name, value = word:match '^%-%-([^=]+)=(.*)$'
     local spelling = name and ('--' .. name) or word
-    local key, handler = lookup(spelling)
+    local handler = lookup(spelling)
 
     if handler.flag then
       if value ~= nil then fail(('option does not take a value: %s'):format(spelling)) end
-      apply(key, true)
+      apply(handler, true)
     else
       if value == nil then
         value, index = take_value(argv, index, handler, spelling)
       end
-      apply(key, value)
+      apply(handler, value)
     end
   end
 
@@ -162,7 +176,7 @@ local function parse_level(compiled, argv, start)
     local i = 2
     while i <= #word do
       local spelling = '-' .. word:sub(i, i)
-      local key, handler = lookup(spelling)
+      local handler = lookup(spelling)
       local tail = word:sub(i)
       local counting = #tail > 1
         and handler.type == 'number'
@@ -170,10 +184,10 @@ local function parse_level(compiled, argv, start)
         and tail == tail:sub(1, 1):rep(#tail)
 
       if handler.flag then
-        apply(key, true)
+        apply(handler, true)
       elseif counting then
         for _ = 1, #tail do
-          apply(key, nil)
+          apply(handler, nil)
         end
         return
       elseif i < #word then
@@ -185,7 +199,7 @@ local function parse_level(compiled, argv, start)
       else
         local value
         value, index = take_value(argv, index, handler, spelling)
-        apply(key, value)
+        apply(handler, value)
       end
       i = i + 1
     end
