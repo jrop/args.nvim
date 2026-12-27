@@ -1,7 +1,7 @@
 --- @diagnostic disable: assign-type-mismatch
 --- @diagnostic disable: param-type-mismatch
 
-local Test = require 'args.vendor.test'
+local Test = require 'nvl.test'
 local cli = require 'args'
 local describe, it = Test.describe, Test.it
 local assert = Test.assert

@@ -224,13 +224,12 @@ options; the caller decides what to print.
 
 ## Test the parser
 
-The suite runs on test.nvim's own runner under Neovim's LuaJIT, so it needs no
-Lua, luarocks, or busted install. Run one spec file, or narrow the run by case
-name, by invoking the vendored runner directly:
+`nvl test` runs the suite in Neovim's LuaJIT, so it needs no Lua, luarocks, or busted
+install. Run one spec file, or narrow the run by case name, with:
 
 ```sh
-mise exec -- nvim --clean -l lua/args/vendor/test.lua spec/args_spec.lua
-mise exec -- nvim --clean -l lua/args/vendor/test.lua --filter 'alias'
+mise exec -- nvl test spec/args_spec.lua
+mise exec -- nvl test --filter 'alias'
 ```
 
 The runner's spec API is a module rather than a set of globals, so each spec
@@ -240,7 +239,7 @@ Its `assert.deep_equal` takes the actual value first, i.e., `(got, want)`. A
 test passes a spec and a literal argument vector:
 
 ```lua
-local Test = require 'args.vendor.test'
+local Test = require 'nvl.test'
 local cli = require 'args'
 local describe, it = Test.describe, Test.it
 local assert = Test.assert

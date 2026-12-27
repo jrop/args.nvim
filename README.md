@@ -174,14 +174,12 @@ nvl run fmt          # format with nvl fmt
 nvl run fmt:check    # check formatting
 nvl run lint         # type-check with nvl check
 nvl run test         # run the specs under Neovim 0.12.6
-nvl run test:coverage
+nvl run test:coverage   # run them with line coverage of lua/args.lua
 nvl run --neovim nightly test   # run the specs under another Neovim
 nvl run ci           # fmt:check, lint, test
 ```
 
-The test runner is [test.nvim](https://github.com/jrop/test.nvim), vendored at
-`lua/args/vendor/test.lua` by `nvl`. To move it to a newer release, run
-`mise exec -- nvl update` rather than editing the generated file.
+The specs run with `nvl test`, which comes with `nvl`.
 
 ## License
 

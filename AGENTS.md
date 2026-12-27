@@ -28,17 +28,15 @@ tools they use, `nvl` included:
 - `nvl run test` - run the specs under Neovim 0.12.6
 - `nvl run --neovim <version> test` - run the specs under one
   Neovim version, which `nvl` installs first
-- `nvl run test:coverage` - run the 0.12.6 specs with line coverage of
-  `lua/args.lua`
+- `nvl run test:coverage` - run the specs with line coverage of `lua/args.lua`
 - `nvl run ci` - `fmt:check` then `lint` then `test`
 
-The specs run on test.nvim's own runner, so the suite needs no Lua, luarocks,
-or busted install. Run one spec file, or narrow by case name, by invoking the
-vendored file directly:
+`nvl test` runs the specs, each file in a Neovim of its own, so the suite needs no
+Lua, luarocks, or busted install. Run one spec file, or narrow by case name, with:
 
 ```sh
-mise exec -- nvim --clean -l lua/args/vendor/test.lua spec/args_spec.lua
-mise exec -- nvim --clean -l lua/args/vendor/test.lua --filter 'alias'
+mise exec -- nvl test spec/args_spec.lua
+mise exec -- nvl test --filter 'alias'
 ```
 
 ## Architecture
@@ -47,12 +45,9 @@ mise exec -- nvim --clean -l lua/args/vendor/test.lua --filter 'alias'
   option scanning, type conversion, and result assembly.
 - **`spec/args_spec.lua`** - black-box tests. Each case passes a spec and a
   literal argument vector and compares the result or catches the error.
-- **`lua/args/vendor/test.lua`** - test.nvim (spec API, assertions, runner,
-  and coverage), vendored by `nvl` (nvelope) from `nvelope.json`. The file is
-  generated and `nvl fmt` skips it, so change the pin and run `nvl install`
-  rather than editing it. Specs import the spec API from it, i.e., `describe`,
-  `it`, and `assert` are locals, not busted globals. Its `assert.deep_equal`
-  takes `(got, want)`.
+- **`nvl.test`** - the spec API and the assertions, which `nvl` supplies while it
+  runs the specs. `describe`, `it`, and `assert` are locals, not busted globals.
+  `assert.deep_equal` takes `(got, want)`.
 
 The spec is built into `aliases`, `handlers`, and `commands` before parsing, and
 each command spec is built the same way. Parsing is one pass over `argv` per
@@ -102,7 +97,7 @@ code in sync.
 
 ## Test environment
 
-The suite runs host-side on test.nvim's runner under Neovim's LuaJIT. The tests are
+The suite runs with `nvl test`, in Neovim's LuaJIT. The tests are
 black-box: they exercise only `cli.parse`, so an internal refactor that keeps
 the public result unchanged must keep the suite green.
 

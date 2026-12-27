@@ -1,12 +1,5 @@
 {
   "dependencies": {},
-  "dev_dependencies": {
-    "test": {
-      "entry": "test",
-      "ref": "v0.4.11",
-      "repo": "jrop/test.nvim"
-    }
-  },
   "libs": [
     "neovim"
   ],
@@ -16,7 +9,7 @@
     "fmt": "nvl fmt",
     "fmt:check": "nvl fmt --check",
     "lint": "nvl check --fail-on-warnings",
-    "test": "nvim --clean -l lua/args/vendor/test.lua",
+    "test": "nvl test",
     "test:coverage": "nvl run test -- --coverage"
   }
 }
