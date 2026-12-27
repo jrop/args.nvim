@@ -7,6 +7,9 @@
       "repo": "jrop/test.nvim"
     }
   },
+  "libs": [
+    "neovim"
+  ],
   "name": "args",
   "scripts": {
     "ci": "nvl run fmt:check && nvl run lint && nvl run test",
