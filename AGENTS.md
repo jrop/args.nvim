@@ -25,11 +25,12 @@ tools they use, `nvl` included:
 - `nvl run fmt` - format with `nvl fmt`
 - `nvl run fmt:check` - check formatting
 - `nvl run lint` - type-check with `nvl check`
-- `nvl run test` - run the specs under Neovim 0.12.6
+- `nvl run test` - run the specs under Neovim 0.13.0
+- `nvl run test:all` - run them on 0.12.6 and 0.13.0, as plain Lua
 - `nvl run --neovim <version> test` - run the specs under one
   Neovim version, which `nvl` installs first
 - `nvl run test:coverage` - run the specs with line coverage of `lua/args.lua`
-- `nvl run ci` - `fmt:check` then `lint` then `test`
+- `nvl run ci` - `fmt:check` then `lint` then `test:all`
 
 `nvl test` runs the specs, each file in a Neovim of its own, so the suite needs no
 Lua, luarocks, or busted install. Run one spec file, or narrow by case name, with:
@@ -38,6 +39,24 @@ Lua, luarocks, or busted install. Run one spec file, or narrow by case name, wit
 mise exec -- nvl test spec/args_spec.lua
 mise exec -- nvl test --filter 'alias'
 ```
+
+## Branches and releases
+
+- `src` holds what people write. Work there, and open pull requests against it.
+- `master` holds the releases, which is what users install. Each of its commits is
+  a complete copy that `nvl publish` makes: Lua 5.1, with the vendored and generated
+  files, and without the specs. Never commit to it by hand.
+- The source uses syntax that only the LuaJIT of Neovim 0.13 and later loads: `const`,
+  `?.`, `??`, `continue`, `+=`, ternaries (`a ? b : c`), and short functions (`x -> x.id`).
+  A release is plain Lua, so `nvl run test:all` tests that on the older versions, with
+  `--lower`. Three rules are easy to miss:
+  - Nothing below a `const` in its block can declare its name again, not even a
+    parameter. If something does, keep the `local`.
+  - A short function returns its value. Write `|| -> do close() end` for a callback of
+    one statement that must return nothing, and `function` for a longer one.
+  - A method call in the middle of a ternary needs parentheses: `a ? (b:c()) : d`.
+- `nvl publish <version> --dry-run` shows a release, and without `--dry-run` makes the
+  commit and its tags. It does not push. Only the maintainer releases.
 
 ## Architecture
 
@@ -92,8 +111,6 @@ code in sync.
 - Keep the canonical-key rule: aliases write to the declared spelling.
 - Do not add features the caller can write in ordinary code (defaults,
   requiredness, help).
-- A release is a pushed `v*` tag. `nvl install` builds from it, so there are no
-  release files.
 
 ## Test environment
 

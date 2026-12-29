@@ -166,6 +166,9 @@ declare them in the command's spec to use them after the command name.
 
 ## Development
 
+The source is on the branch `src`, and `master` holds the releases. The source
+needs Neovim 0.13 or later, and a release does not.
+
 The scripts are in `nvelope.json`, and [mise](https://mise.jdx.dev) installs the
 tools they use, `nvl` included:
 
@@ -173,10 +176,11 @@ tools they use, `nvl` included:
 nvl run fmt          # format with nvl fmt
 nvl run fmt:check    # check formatting
 nvl run lint         # type-check with nvl check
-nvl run test         # run the specs under Neovim 0.12.6
+nvl run test         # run the specs under Neovim 0.13.0
+nvl run test:all     # run them on 0.12.6 and 0.13.0, as plain Lua
 nvl run test:coverage   # run them with line coverage of lua/args.lua
 nvl run --neovim nightly test   # run the specs under another Neovim
-nvl run ci           # fmt:check, lint, test
+nvl run ci           # fmt:check, lint, test:all
 ```
 
 The specs run with `nvl test`, which comes with `nvl`.

@@ -1,4 +1,4 @@
-local M = {}
+const M = {}
 
 -- The spec is validated before parsing, so the lookups below cannot miss.
 
@@ -13,7 +13,7 @@ local M = {}
 --- @field handlers table<string, args.Handler>
 --- @field commands table<string, args.Compiled>
 
-local option_types = { boolean = true, string = true, number = true }
+const option_types = { boolean = true, string = true, number = true }
 
 --- @param message string
 --- @return never
@@ -23,7 +23,7 @@ local function fail(message) error(message, 0) end
 --- @param name string
 --- @return string
 local function resolve(aliases, name)
-  local seen = {}
+  const seen = {}
   while aliases[name] do
     if seen[name] then fail(('alias cycle at %s'):format(name)) end
     seen[name] = true
@@ -44,7 +44,7 @@ local function handler(name, definition)
   if not option_types[definition] then
     fail(('invalid type for %s: %s'):format(name, tostring(definition)))
   end
-  local kind = definition --[[@as 'boolean'|'string'|'number']]
+  const kind = definition --[[@as 'boolean'|'string'|'number']]
   return { name = name, type = kind, flag = kind == 'boolean', multiple = multiple }
 end
 
@@ -52,7 +52,7 @@ end
 --- @return args.Compiled
 local function build(spec)
   --- @type args.Compiled
-  local compiled = { aliases = {}, handlers = {}, commands = {} }
+  const compiled = { aliases = {}, handlers = {}, commands = {} }
 
   for name, definition in pairs(spec --[[@as table<unknown, unknown>]]) do
     if type(name) ~= 'string' or name == '' then
@@ -103,7 +103,7 @@ end
 --- @param spelling string
 --- @return string, integer
 local function take_value(argv, index, handler, spelling)
-  local value = argv[index + 1]
+  const value = argv[index + 1]
   if value == nil or option_like(value, handler) then
     fail(('option requires argument: %s'):format(spelling))
   end
@@ -117,9 +117,9 @@ end
 --- @param start integer
 --- @return table
 local function parse_level(compiled, argv, start)
-  local aliases, handlers = compiled.aliases, compiled.handlers
-  local positionals = {} --- @type string[]
-  local result = { _ = positionals } --- @type table<string, unknown>
+  const aliases, handlers = compiled.aliases, compiled.handlers
+  const positionals = {} --- @type string[]
+  const result = { _ = positionals } --- @type table<string, unknown>
   local index = start
 
   -- A bare number option counts its occurrences, so `nil` means "increment".
@@ -151,15 +151,15 @@ local function parse_level(compiled, argv, start)
   --- @param spelling string
   --- @return args.Handler
   local function lookup(spelling)
-    local handler = handlers[resolve(aliases, spelling)]
+    const handler = handlers[resolve(aliases, spelling)]
     if not handler then fail(('unknown or unexpected option: %s'):format(spelling)) end
     return handler
   end
 
   local function long_option(word)
     local name, value = word:match '^%-%-([^=]+)=(.*)$'
-    local spelling = name and ('--' .. name) or word
-    local handler = lookup(spelling)
+    const spelling = name ? ('--' .. name) : word
+    const handler = lookup(spelling)
 
     if handler.flag then
       if value ~= nil then fail(('option does not take a value: %s'):format(spelling)) end
@@ -175,10 +175,10 @@ local function parse_level(compiled, argv, start)
   local function short_option(word)
     local i = 2
     while i <= #word do
-      local spelling = '-' .. word:sub(i, i)
-      local handler = lookup(spelling)
-      local tail = word:sub(i)
-      local counting = #tail > 1
+      const spelling = '-' .. word:sub(i, i)
+      const handler = lookup(spelling)
+      const tail = word:sub(i)
+      const counting = #tail > 1
         and handler.type == 'number'
         and not handler.multiple
         and tail == tail:sub(1, 1):rep(#tail)
@@ -201,12 +201,12 @@ local function parse_level(compiled, argv, start)
         value, index = take_value(argv, index, handler, spelling)
         apply(handler, value)
       end
-      i = i + 1
+      i += 1
     end
   end
 
   while index <= #argv do
-    local word = argv[index]
+    const word = argv[index]
 
     if word == '--' then
       for i = index + 1, #argv do
@@ -222,7 +222,7 @@ local function parse_level(compiled, argv, start)
         short_option(word)
       end
     else
-      local command = compiled.commands[word]
+      const command = compiled.commands[word]
       if command then
         result[word] = parse_level(command, argv, index + 1)
         return result
@@ -231,7 +231,7 @@ local function parse_level(compiled, argv, start)
       positionals[#positionals + 1] = word
     end
 
-    index = index + 1
+    index += 1
   end
 
   return result
