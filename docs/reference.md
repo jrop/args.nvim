@@ -59,7 +59,7 @@ a list of `true` values.
 
 A string beginning with `-` is an alias to another spec key:
 
-```lua
+```lua nocheck
 {
   ['--verbose'] = 'boolean',
   ['-v'] = '--verbose',

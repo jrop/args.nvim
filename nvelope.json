@@ -1,5 +1,8 @@
 {
   "dependencies": {},
+  "diagnostics": {
+    "unchecked-cast": "warning"
+  },
   "libs": [
     "neovim"
   ],
@@ -17,7 +20,7 @@
     "fmt:check": "nvl fmt --check",
     "lint": "nvl check --fail-on-warnings",
     "test": "nvl test",
-    "test:all": "nvl run --neovim 0.12.6,0.13.0 test -- --lower",
+    "test:all": "nvl run --neovim 0.10.4,0.12.6,0.13.0 test -- --lower",
     "test:coverage": "nvl run test -- --coverage"
   }
 }

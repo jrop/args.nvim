@@ -13,7 +13,8 @@ const M = {}
 --- @field handlers table<string, args.Handler>
 --- @field commands table<string, args.Compiled>
 
-const option_types = { boolean = true, string = true, number = true }
+--- @type table<string, 'boolean'|'string'|'number'>
+const option_types = { boolean = 'boolean', string = 'string', number = 'number' }
 
 --- @param message string
 --- @return never
@@ -41,20 +42,18 @@ local function handler(name, definition)
     if #definition ~= 1 then fail(('array type for %s must have one element'):format(name)) end
     definition, multiple = definition[1], true
   end
-  if not option_types[definition] then
-    fail(('invalid type for %s: %s'):format(name, tostring(definition)))
-  end
-  const kind = definition --[[@as 'boolean'|'string'|'number']]
+  const kind = option_types[definition]
+  if not kind then fail(('invalid type for %s: %s'):format(name, tostring(definition))) end
   return { name = name, type = kind, flag = kind == 'boolean', multiple = multiple }
 end
 
---- @param spec table
+--- @param spec table<unknown, unknown>
 --- @return args.Compiled
 local function build(spec)
   --- @type args.Compiled
   const compiled = { aliases = {}, handlers = {}, commands = {} }
 
-  for name, definition in pairs(spec --[[@as table<unknown, unknown>]]) do
+  for name, definition in pairs(spec) do
     if type(name) ~= 'string' or name == '' then
       fail(('invalid spec key: %s'):format(tostring(name)))
     end
@@ -128,15 +127,16 @@ local function parse_level(compiled, argv, start)
   local function apply(handler, value)
     if handler.type == 'number' then
       if value == nil then
-        value = (result[handler.name] --[[@as number?]] or 0) + 1
+        const count = result[handler.name]
+        value = (type(count) == 'number' ? count : 0) + 1
       else
         value = tonumber(value)
         if value == nil then fail(('expected a number for %s'):format(handler.name)) end
       end
     end
     if handler.multiple then
-      local list = result[handler.name] --[[@as unknown[]?]]
-      if list == nil then
+      local list = result[handler.name]
+      if type(list) ~= 'table' then
         list = {}
         result[handler.name] = list
       end
@@ -206,7 +206,7 @@ local function parse_level(compiled, argv, start)
   end
 
   while index <= #argv do
-    const word = argv[index]
+    const word = assert(argv[index])
 
     if word == '--' then
       for i = index + 1, #argv do
